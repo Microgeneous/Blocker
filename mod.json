@@ -1,0 +1,34 @@
+{
+	"geode": "5.8.1",
+	"gd": {
+		"win": "2.2081",
+		"mac": "2.2081",
+		"ios": "2.2081",
+		"android": "2.2081"
+	},
+	"id": "erymanthus.blocker",
+	"name": "Blocker",
+	"version": "v1.0.5",
+	"developer": "Erymanthus",
+	"description": "Block people in more ways",
+	"settings": {
+		"import-from-revisedlevelcells": {
+			"type": "button",
+			"buttons": {
+				"button": "Import Ignored Users From RevisedLevelCells"
+			}
+		},
+		"import-from-variouscommenttweaks": {
+			"type": "button",
+			"buttons": {
+				"button": "Import Ignored Users From VariousCommentTweaks"
+			}
+		}
+	},
+	"dependencies": {
+		"geode.node-ids": ">=v1.20.0"
+	},
+	"tags": [
+		"enhancement", "online", "interface"
+	]
+}
