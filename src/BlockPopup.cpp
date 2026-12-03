@@ -90,7 +90,7 @@ bool BlockPopup::init() {
 	label->setScale(0.8f);
 	label->setID("title-label"_spr);
 
-	m_closeBtn->setSprite(CCSprite::createWithSpriteFrameName("GJ_backBtn_001.png"));
+	m_closeBtn->setDisplayNode(CCSprite::createWithSpriteFrameName("GJ_backBtn_001.png"));
 	m_closeBtn->setPosition({10, m_size.height - 12});
 	m_closeBtn->setID("close-label"_spr);
 

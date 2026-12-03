@@ -28,7 +28,7 @@ class $modify(MyBoomListView, BoomListView) {
 					if (BlockManager::get()->isBlocked(BlockType::Comments, comment->m_accountID)) {
 						entriesToRemove->addObject(entry);
 					}
-				}
+				} else log::info("entry is of type {}", geode::cocos::getObjectName(entry));
 			}
 
 			entries->removeObjectsInArray(entriesToRemove);
@@ -39,10 +39,26 @@ class $modify(MyBoomListView, BoomListView) {
 };
 
 class $modify(MyGameLevelManager, GameLevelManager) {
-	void onUnblockUserCompleted(gd::string response, gd::string tag) {
+	void onUnblockUserCompleted(std::string response, std::string tag) {
 		GameLevelManager::onUnblockUserCompleted(response, tag);
-		if (auto profile = typeinfo_cast<ProfilePage*>(m_userInfoDelegate)) {
-			if (!profile->m_ownProfile) profile->onUpdate(nullptr);
+		// log::info("[onUnblockUserCompleted] response: {}", response);
+		// log::info("[onUnblockUserCompleted] tag: {}", tag);
+		if (auto profile = typeinfo_cast<ProfilePage*>(m_userInfoDelegate); profile && !profile->m_ownProfile) {
+			profile->onUpdate(nullptr);
+		}
+	}
+	void removeUserFromList(int id, UserListType type) {
+		GameLevelManager::removeUserFromList(id, type);
+		if (type == UserListType::Blocked) {
+			BlockManager::get()->removeUser(BlockType::Profiles, id);
+		}
+	}
+	void onBlockUserCompleted(std::string response, std::string tag) {
+		GameLevelManager::onBlockUserCompleted(response, tag);
+		// log::info("[onBlockUserCompleted] response: {}", response);
+		// log::info("[onBlockUserCompleted] tag: {}", tag);
+		if (auto profile = typeinfo_cast<ProfilePage*>(m_userInfoDelegate); profile && !profile->m_ownProfile) {
+			BlockManager::get()->addUser(BlockType::Profiles, profile->m_accountID, profile->m_score ? profile->m_score->m_userName : fmt::format("Unknown User ({})", profile->m_accountID));
 		}
 	}
 };
@@ -51,12 +67,11 @@ class $modify(MyFriendsProfilePage, FriendsProfilePage) {
 	bool init(UserListType type) {
 		if (!FriendsProfilePage::init(type)) return false;
 
-		auto topRightMenu = m_mainLayer->getChildByID("top-right-menu");
-		if (!topRightMenu) return true;
-		
-		auto blockedBtn = topRightMenu->getChildByID("blocked-button");
+		auto blockedBtn = m_mainLayer->querySelector("left-menu > blocked-button");
 		if (!blockedBtn) return true;
+
 		blockedBtn->setVisible(false);
+		if (blockedBtn->getParent()) blockedBtn->getParent()->updateLayout();
 
 		return true;
 	}
@@ -132,5 +147,13 @@ class $modify(MyProfilePage, ProfilePage) {
 
 	void onBlockUser(cocos2d::CCObject* sender) {
 		BlockUserPopup::create(m_accountID, m_usernameLabel->getString())->show();
+	}
+
+	// failsafe
+	void uploadActionFinished(int p0, int p1) {
+		ProfilePage::uploadActionFinished(p0, p1);
+		if (p1 == 41 && p0 == this->m_accountID) {
+			BlockManager::get()->removeUser(BlockType::Profiles, m_accountID);
+		}
 	}
 };

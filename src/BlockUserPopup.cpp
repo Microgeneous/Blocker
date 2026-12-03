@@ -27,7 +27,7 @@ bool BlockUserPopup::init(unsigned int accountID, ZStringView username) {
 
 	setTitle(fmt::format("Confirm Block", m_username));
 
-	auto textArea = TextArea::create(fmt::format("Are you sure you want to block <cg>{}</c>?", m_username), "chatFont.fnt", 1.f, m_size.width - 40, {0.49999f, 0.49999f}, 16, false);
+	auto textArea = TextArea::create(fmt::format("Are you sure you want to block <cg>{}</c>?", m_username), "chatFont.fnt", 1.f, m_size.width - 40, {0.49999f, 0.49999f}, 16, false, 0.f);
 	textArea->setPosition({m_size.width / 2, m_size.height - 60});
 	textArea->setID("info-text-area"_spr);
 
