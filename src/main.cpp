@@ -57,7 +57,7 @@ class $modify(MyGameLevelManager, GameLevelManager) {
 		GameLevelManager::onBlockUserCompleted(response, tag);
 		// log::info("[onBlockUserCompleted] response: {}", response);
 		// log::info("[onBlockUserCompleted] tag: {}", tag);
-		if (auto profile = typeinfo_cast<ProfilePage*>(m_userInfoDelegate); profile && !profile->m_ownProfile) {
+		if (auto profile = typeinfo_cast<ProfilePage*>(m_userInfoDelegate); profile && !profile->m_ownProfile && !BlockManager::get()->isBlocked(BlockType::Profiles, profile->m_accountID)) {
 			BlockManager::get()->addUser(BlockType::Profiles, profile->m_accountID, profile->m_score ? profile->m_score->m_userName : fmt::format("Unknown User ({})", profile->m_accountID));
 		}
 	}
