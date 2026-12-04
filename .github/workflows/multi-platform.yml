@@ -40,7 +40,7 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           bindings: RayDeeUx/bindings
-          bindings-ref: "onBlockUserCompleted"
+          bindings-ref: "these-two-goddamn-button-callbacks"
           combine: true
           target: ${{ matrix.config.target }}
 
